@@ -2,5 +2,13 @@
 name = "nbk"
 version = "0.1.0"
 edition = "2024"
+description = "A lightweight terminal-based notebook runner using cell markers in plain Python files."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/term-notebook"
+homepage = "https://github.com/yourusername/term-notebook"
+documentation = "https://docs.rs/term-notebook"
+readme = "README.md"
+keywords = ["terminal", "notebook", "runner", "cli", "lightweight"]
+categories = ["command-line-utilities", "development-tools", "interpreters"]
 
 [dependencies]
