@@ -28,9 +28,12 @@
 #![allow(
     clippy::question_mark_used,
     clippy::implicit_return,
+    clippy::single_call_fn,
     reason = "bad lints"
 )]
 
+/// Main logic of the application
+mod app;
 /// Cli interactions
 mod cli;
 
@@ -39,6 +42,6 @@ pub type Res<T = (), E = color_eyre::Report> = color_eyre::Result<T, E>;
 
 fn main() -> Res {
     color_eyre::install()?;
-    <cli::Cli as clap::Parser>::parse();
+    <cli::Cli as clap::Parser>::parse().into_app().run();
     Ok(())
 }
