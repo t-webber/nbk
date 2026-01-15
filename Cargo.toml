@@ -14,3 +14,4 @@ categories = ["command-line-utilities", "development-tools", "interpreters"]
 [dependencies]
 clap = { version = "4.5.54", features = ["std", "derive"] }
 color-eyre = { version = "0.6.5", default-features = false }
+notify = "8.2.0"

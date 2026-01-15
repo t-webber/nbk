@@ -20,17 +20,18 @@
     clippy::complexity,
     clippy::correctness,
     clippy::restriction,
-    clippy::nursery,
-    clippy::cargo
+    clippy::nursery
 )]
 #![expect(clippy::doc_include_without_cfg, reason = "see issue #13918")]
 #![expect(clippy::blanket_clippy_restriction_lints, reason = "I want them all")]
-#![allow(
+#![expect(clippy::mod_module_files, reason = "chosen style")]
+#![expect(
     clippy::question_mark_used,
     clippy::implicit_return,
     clippy::single_call_fn,
     reason = "bad lints"
 )]
+#![expect(clippy::print_stdout, reason = "goal of a cli")]
 
 /// Main logic of the application
 mod app;
@@ -42,6 +43,6 @@ pub type Res<T = (), E = color_eyre::Report> = color_eyre::Result<T, E>;
 
 fn main() -> Res {
     color_eyre::install()?;
-    <cli::Cli as clap::Parser>::parse().into_app().run();
+    <cli::Cli as clap::Parser>::parse().into_app().run()?;
     Ok(())
 }
