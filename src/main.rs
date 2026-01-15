@@ -31,10 +31,14 @@
     reason = "bad lints"
 )]
 
+/// Cli interactions
+mod cli;
+
 /// Result type alias for this crate.
 pub type Res<T = (), E = color_eyre::Report> = color_eyre::Result<T, E>;
 
 fn main() -> Res {
     color_eyre::install()?;
+    <cli::Cli as clap::Parser>::parse();
     Ok(())
 }
