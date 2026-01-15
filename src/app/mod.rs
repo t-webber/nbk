@@ -2,8 +2,11 @@
 /// interpreted.
 mod interpretation_type;
 
+use std::io::{Write as _, stdout};
 use std::path::PathBuf;
+use std::process::Command;
 
+use color_eyre::eyre::{Context as _, bail};
 use interpretation_type::InterpretationType;
 
 use crate::Res;
@@ -16,10 +19,22 @@ pub struct App {
 
 impl App {
     /// Reinterpret the whole file.
-    const fn interpret_all(&self) {}
+    fn interpret_all(&self) -> Res<()> {
+        Command::new("python")
+            .arg(&self.file)
+            .spawn()
+            .context("Failed to run 'python'")?
+            .wait()
+            .with_context(|| {
+                format!("Failed to run '{}'", self.file.display())
+            })?;
+        Ok(())
+    }
 
     /// Reinterpret only the last cell.
-    const fn interpret_last(&self) {}
+    fn interpret_last(&self) -> Res<()> {
+        bail!("Failed to interpret {}: not implemented", self.file.display())
+    }
 
     /// Creates a new [`App`].
     pub const fn new(file: PathBuf) -> Self {
@@ -29,9 +44,12 @@ impl App {
     /// Runs the server: waits for changes and interprets them.
     pub fn run(&self) -> Res<()> {
         loop {
-            match InterpretationType::prompt()? {
-                InterpretationType::All => self.interpret_all(),
-                InterpretationType::Last => self.interpret_last(),
+            let interpretation_type = InterpretationType::prompt()?;
+            print!("\x1bc");
+            stdout().flush().context("Failed to flush stdout")?;
+            match interpretation_type {
+                InterpretationType::All => self.interpret_all()?,
+                InterpretationType::Last => self.interpret_last()?,
             }
         }
     }
