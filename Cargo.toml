@@ -12,3 +12,4 @@ keywords = ["terminal", "notebook", "runner", "cli", "lightweight"]
 categories = ["command-line-utilities", "development-tools", "interpreters"]
 
 [dependencies]
+color-eyre = { version = "0.6.5", default-features = false }

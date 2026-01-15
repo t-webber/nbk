@@ -25,5 +25,16 @@
 )]
 #![expect(clippy::doc_include_without_cfg, reason = "see issue #13918")]
 #![expect(clippy::blanket_clippy_restriction_lints, reason = "I want them all")]
+#![allow(
+    clippy::question_mark_used,
+    clippy::implicit_return,
+    reason = "bad lints"
+)]
 
-const fn main() {}
+/// Result type alias for this crate.
+pub type Res<T = (), E = color_eyre::Report> = color_eyre::Result<T, E>;
+
+fn main() -> Res {
+    color_eyre::install()?;
+    Ok(())
+}
